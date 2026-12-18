@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Function Lab</title>
+<meta name="claude:search" content="A pink pastel personality quiz in Lao that asks twelve questions about MBTI cognitive functions (Ni, Ne, Si, Se, Ti, Te, Fi, Fe) and shows a function stack, type and score bars. It looks like a clean online personality test lab with a pink flask illustration, and ends with a playful compatibility check and a surprise message. Also called a cognitive function test or MBTI quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff4f8;--card:#fff;--ink:#3b1f2e;--soft:#8a5a70;--pink:#f49ac1;--pink2:#ffd9e8;--deep:#d94f8a;--on:#fff;--line:#f7d0e0;--glass:rgba(255,255,255,.78)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#22121b;--card:#311d28;--ink:#ffe8f1;--soft:#d8a9bd;--pink:#c86a95;--pink2:#462534;--deep:#ff8fbd;--on:#2a1220;--line:#4d2c3c;--glass:rgba(255,255,255,.08)}}
+:root[data-theme=dark]{--bg:#22121b;--card:#311d28;--ink:#ffe8f1;--soft:#d8a9bd;--pink:#c86a95;--pink2:#462534;--deep:#ff8fbd;--on:#2a1220;--line:#4d2c3c;--glass:rgba(255,255,255,.08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Nunito,"Noto Sans Lao Looped","Noto Sans Lao",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{line-height:1.35;margin:0}h1{font-size:clamp(28px,7vw,40px);margin-bottom:12px}h3{font-size:20px;margin:30px 0 12px}
+button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.wrap{max-width:640px;margin:auto;padding:22px 16px 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:999px;background:var(--deep);color:var(--on);font-weight:800;font-size:17px;box-shadow:0 5px 0 rgba(140,30,80,.22);transition:transform .15s}
+.btn:active{transform:translateY(3px)}.btn:disabled{opacity:.5}
+.btn.alt{background:var(--card);color:var(--deep);border:2px solid var(--deep);box-shadow:none}
+.tag{display:inline-block;background:var(--pink2);color:var(--deep);font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px;margin:0 0 12px}
+.lead{color:var(--soft);font-size:17px;margin:0 0 20px}.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pink2);border-bottom:2px solid var(--line)}
+.top div{max-width:640px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.top b{font:800 19px Nunito,sans-serif;color:var(--deep)}
+.top span{margin-left:auto;font-size:13px;color:var(--soft)}
+.top svg{width:26px;height:26px;flex:none}
+</style>
+<header class="top"><div>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--deep)"/><path d="M7.2 15h9.6l1.6 3a1 1 0 0 1-.9 1.5H6.5A1 1 0 0 1 5.6 18z" fill="#f49ac1"/></svg>
+  <b>Function Lab</b><span>Cognitive Function Test</span>
+</div></header>
+
+<main class="wrap">
+
+<style>
+.hero{display:grid;place-items:center;margin:4px 0 8px}
+.flask{width:min(100%,380px);height:auto;overflow:visible}
+.flask .sh{fill:var(--pink2)}.flask .gl{fill:var(--glass)}
+.flask .ol{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}.flask .cap{fill:var(--card)}
+.flask .hl{fill:none;stroke:#fff;stroke-opacity:.75;stroke-width:5;stroke-linecap:round}
+.flask .bub{fill:#fff;fill-opacity:.85;transform-box:fill-box;animation:bb 2.8s ease-in infinite}
+.flask .wave{animation:wv 3.5s linear infinite}
+.orb{animation:fl 3s ease-in-out infinite alternate}
+.orb circle{stroke:var(--ink);stroke-width:2.5}.orb.p circle{fill:#ffd0e3}.orb.j circle{fill:#e4d9ff}
+.orb text{font:800 14px Nunito,sans-serif;fill:#3b1f2e;text-anchor:middle;dominant-baseline:central}
+@keyframes wv{to{transform:translateX(-70px)}}
+@keyframes bb{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-80px);opacity:0}}
+@keyframes fl{to{transform:translateY(-6px)}}
+.facts{display:flex;gap:10px;margin:0 0 24px}
+.facts div{flex:1;background:var(--card);border-radius:18px;padding:12px 6px}
+.facts b{display:block;font:800 26px/1.15 Nunito,sans-serif;color:var(--deep)}
+.facts span{font-size:13px;color:var(--soft)}
+.fine{font-size:13px;color:var(--soft);margin-top:14px}
+</style>
+<section id="s-intro" class="scr center">
+  <div class="hero">
+    <svg class="flask" viewBox="0 0 340 260" role="img" aria-label="ຂວດທົດລອງສີບົວ ມີ 8 function ລອຍຢູ່ອ້ອມຮອບ">
+      <defs>
+        <clipPath id="fk"><path d="M150 42H190V108L262 214Q270 232 250 234H90Q70 232 78 214L150 108Z"/></clipPath>
+        <linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8d4"/><stop offset="1" stop-color="#ee6fa6"/></linearGradient>
+      </defs>
+      <ellipse class="sh" cx="170" cy="243" rx="112" ry="9"/>
+      <g clip-path="url(#fk)">
+        <rect class="gl" x="60" y="40" width="220" height="200"/>
+        <g class="lvl"><path class="wave" fill="url(#lq)" d="M-30 150Q5 138 40 150T110 150T180 150T250 150T320 150T390 150V250H-30Z"/></g>
+        <circle class="bub" cx="130" cy="214" r="6"/>
+        <circle class="bub" cx="178" cy="222" r="4" style="animation-delay:.9s"/>
+        <circle class="bub" cx="212" cy="212" r="7" style="animation-delay:1.6s"/>
+        <circle class="bub" cx="158" cy="200" r="3" style="animation-delay:2.2s"/>
+      </g>
+      <path class="ol" d="M150 42H190V108L262 214Q270 232 250 234H90Q70 232 78 214L150 108Z"/>
+      <rect class="ol cap" x="142" y="30" width="56" height="13" rx="6.5"/>
+      <path class="hl" d="M163 62V112L118 182"/>
+      <g transform="translate(70 40)"><g class="orb p"><circle r="20"/><text>Ni</text></g></g>
+      <g transform="translate(270 40)"><g class="orb p" style="animation-delay:.5s"><circle r="20"/><text>Ne</text></g></g>
+      <g transform="translate(30 112)"><g class="orb p" style="animation-delay:1s"><circle r="20"/><text>Si</text></g></g>
+      <g transform="translate(310 112)"><g class="orb p" style="animation-delay:1.5s"><circle r="20"/><text>Se</text></g></g>
+      <g transform="translate(42 186)"><g class="orb j" style="animation-delay:.3s"><circle r="20"/><text>Ti</text></g></g>
+      <g transform="translate(298 186)"><g class="orb j" style="animation-delay:.8s"><circle r="20"/><text>Te</text></g></g>
+      <g transform="translate(108 92)"><g class="orb j" style="animation-delay:1.2s"><circle r="20"/><text>Fi</text></g></g>
+      <g transform="translate(232 92)"><g class="orb j" style="animation-delay:1.8s"><circle r="20"/><text>Fe</text></g></g>
+    </svg>
+  </div>
+  <p class="tag">ສະບັບພິເສດ · ສຳລັບ <span class="to">ນູ</span></p>
+  <h1>ຄົ້ນຫາ Cognitive Function ທີ່ເຊື່ອງຢູ່ໃນຕົວເຈົ້າ</h1>
+  <p class="lead">12 ຄຳຖາມສັ້ນໆ ຈະວັດວ່າເຈົ້າໃຊ້ 8 function ແຕ່ລະອັນຫຼາຍປານໃດ ແລ້ວຈັດລຽງອອກມາເປັນ function stack ແລະ type MBTI ຂອງເຈົ້າ.</p>
+  <div class="facts">
+    <div><b>12</b><span>ຄຳຖາມ</span></div>
+    <div><b>8</b><span>functions</span></div>
+    <div><b>~3</b><span>ນາທີ</span></div>
+  </div>
+  <button class="btn" id="start">ເລີ່ມທົດສອບ</button>
+  <p class="fine">ຕອບຕາມຄວາມຮູ້ສຶກທຳອິດ · ບໍ່ມີຄຳຕອບຖືກ ຫຼື ຜິດ</p>
+</section>
+
+<style>
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--soft);font-weight:700}
+.ghost{background:none;border:0;color:var(--deep);font-weight:700;min-height:44px;padding:0 4px}
+.prog{height:10px;background:var(--pink2);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.prog i{display:block;height:100%;width:0;background:var(--deep);border-radius:99px;transition:width .4s}
+.qkind{font-size:14px;color:var(--deep);font-weight:700;margin:0 0 6px}
+#qtext{font-size:clamp(22px,5.6vw,28px);line-height:1.45;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:block;width:100%;text-align:left;padding:15px 18px;min-height:58px;border:2px solid var(--line);background:var(--card);border-radius:18px;font-size:16px;line-height:1.6;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--pink)}.opt.on{border-color:var(--deep);background:var(--pink2)}
+.anim{animation:qin .35s ease}
+@keyframes qin{from{opacity:0;transform:translateX(18px)}}
+</style>
+<section id="s-quiz" class="scr" hidden>
+  <div class="qtop"><button class="ghost" id="back">← ກັບຄືນ</button><span id="qcount">1 / 12</span></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div id="qbox">
+    <p class="qkind" id="qkind"></p>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<style>
+#s-load{padding-top:20px}
+#loader .flask{width:min(80%,300px)}
+.busy .lvl{animation:up 3.2s ease-in-out forwards}
+@keyframes up{from{transform:translateY(70px)}to{transform:translateY(-38px)}}
+#loadtxt{color:var(--soft);margin:6px 0 18px}
+</style>
+<section id="s-load" class="scr center" hidden>
+  <div id="loader" class="hero busy"></div>
+  <h2>ກຳລັງວິເຄາະ...</h2>
+  <p id="loadtxt"></p>
+  <div class="prog"><i id="lbar"></i></div>
+</section>
+
+<style>
+.type{background:var(--deep);color:var(--on);border-radius:28px;padding:26px 20px;text-align:center}
+.type .tag{background:rgba(255,255,255,.24);color:inherit}
+.code{font:800 clamp(60px,17vw,88px)/1.05 Nunito,sans-serif;letter-spacing:.04em}
+.nick{font-size:21px;font-weight:700;margin:6px 0 8px}
+.type p{margin:0}
+.stk{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.stk li{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
+.stk b{display:grid;place-items:center;height:58px;border-radius:16px;background:var(--pink2);color:var(--deep);font:800 23px Nunito,sans-serif}
+.stk small{display:block;color:var(--deep);font-size:13px;font-weight:700}
+.stk strong{display:block;line-height:1.4}
+.stk span{display:block;font-size:15px;color:var(--soft);line-height:1.55}
+.bars{display:grid;gap:9px;background:var(--card);border-radius:18px;padding:16px}
+.bar{display:grid;grid-template-columns:34px 1fr 42px;gap:10px;align-items:center;font-weight:800}
+.tr{height:12px;background:var(--pink2);border-radius:99px;overflow:hidden}
+.tr i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width 1s ease}
+.bar.hi .tr i{background:var(--deep)}
+.bar em{font-style:normal;color:var(--soft);font-size:14px;text-align:right}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.cmp{margin-top:34px;background:var(--card);border:2px dashed var(--pink);border-radius:24px;padding:22px 18px;text-align:center}
+.cmp h3{margin:0 0 6px}.cmp>p{color:var(--soft);margin:0 0 16px}
+.pair{font:800 20px Nunito,"Noto Sans Lao Looped",sans-serif}
+.cnum{font:800 64px/1.15 Nunito,sans-serif;color:var(--deep);font-variant-numeric:tabular-nums}
+.cbar{height:16px;background:var(--pink2);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.cbar i{display:block;height:100%;width:0;background:var(--deep);border-radius:99px}
+#cmsg{font-weight:700;margin:0}
+#cbox.hot{animation:sh .18s linear infinite}
+#cbox.hot .cnum{color:#e11d5c}
+#cbox.hot .cbar i{background:repeating-linear-gradient(45deg,#e11d5c 0 10px,#ff7aa6 10px 20px)}
+@keyframes sh{25%{transform:translate(-2px,1px) rotate(-.5deg)}75%{transform:translate(2px,-1px) rotate(.5deg)}}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;display:block;margin:26px auto 0;min-height:44px}
+body.gl .wrap{animation:jt .09s steps(2) infinite}
+body.gl::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(0deg,rgba(225,29,92,.14) 0 2px,transparent 2px 5px)}
+@keyframes jt{0%{transform:translate(3px,-2px);filter:hue-rotate(35deg) saturate(2)}50%{transform:translate(-4px,2px);filter:none}100%{transform:translate(1px,3px)}}
+</style>
+<section id="s-result" class="scr" hidden>
+  <div class="type">
+    <p class="tag">ຜົນການວິເຄາະຂອງ <span class="to">ນູ</span></p>
+    <div class="code" id="rcode"></div>
+    <div class="nick" id="rnick"></div>
+    <p id="rdesc"></p>
+  </div>
+  <h3>Function stack ຂອງເຈົ້າ</h3>
+  <ol class="stk" id="rstack"></ol>
+  <h3>ຄະແນນທັງ 8 function</h3>
+  <div class="bars" id="rbars"></div>
+  <p class="note">ຜົນນີ້ອີງຕາມ 12 ຄຳຕອບ ເປັນແນວທາງເພື່ອຄວາມມ່ວນ</p>
+  <div class="cmp">
+    <h3>ຄວາມເຂົ້າກັນໄດ້</h3>
+    <p>ວິເຄາະວ່າ function stack ຂອງເຈົ້າ ເຂົ້າກັນໄດ້ກັບ type ອື່ນຫຼາຍປານໃດ</p>
+    <button class="btn" id="cbtn">ວິເຄາະກັບ INFJ</button>
+    <div id="cbox" hidden>
+      <div class="pair"><span id="cme"></span> × INFJ</div>
+      <div class="cnum" id="cnum">0%</div>
+      <div class="cbar"><i id="cfill"></i></div>
+      <p id="cmsg"></p>
+    </div>
+  </div>
+  <button class="link" id="redo">ເຮັດແບບທົດສອບໃໝ່</button>
+</section>
+
+<style>
+.letter{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:0 12px 34px rgba(217,79,138,.13)}
+#ltext p{font-size:18px;margin:0 0 12px;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+#ltext p.in{opacity:1;transform:none}
+#ask{margin-top:30px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.askq{font-size:clamp(36px,10vw,52px);color:var(--deep)}
+.ch{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}.ch .btn{min-width:150px}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+</style>
+<section id="s-letter" class="scr" hidden>
+  <div class="letter">
+    <p class="tag" id="fname"></p>
+    <div id="ltext"></div>
+  </div>
+  <div id="ask" class="center" hidden>
+    <h1 class="askq">ຂໍຈີບ<span class="to">ນູ</span>ໄດ້ບໍ?</h1>
+    <div class="ch">
+      <button class="btn" id="yes">ໄດ້</button>
+      <button class="btn alt" id="later">ຂໍຄິດເບິ່ງກ່ອນ</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.cert{background:var(--deep);color:var(--on);border-radius:28px;padding:26px 20px;margin-bottom:20px}
+.cert .tag{background:rgba(255,255,255,.24);color:inherit}
+.duo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:800;font-size:18px;margin:6px 0 18px}
+.duo svg{width:36px;height:36px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.cert dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;max-width:320px;margin:0 auto;background:rgba(255,255,255,.18);padding:14px 18px;border-radius:16px}
+.cert dt{opacity:.85}.cert dd{margin:0;font-weight:800}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.hearts span{position:absolute;top:-44px;animation:fall linear forwards}
+.hearts svg{width:100%;height:100%;display:block}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+</style>
+<section id="s-yes" class="scr center" hidden>
+  <div class="cert">
+    <p class="tag">ໃບຢັ້ງຢືນຜົນການທົດລອງ</p>
+    <h1>ທົດລອງສຳເລັດ!</h1>
+    <div class="duo"><span><span class="to">ນູ</span> · <span id="ytype"></span></span><span id="yheart"></span><span id="yfrom"></span></div>
+    <dl>
+      <dt>ຄວາມເຂົ້າກັນໄດ້</dt><dd>∞%</dd>
+      <dt>ສະຖານະ</dt><dd>ກຳລັງຈີບ</dd>
+      <dt>ວັນທີ</dt><dd id="ydate"></dd>
+    </dl>
+  </div>
+  <p class="lead">ຂອບໃຈຫຼາຍໆເດີ <span class="to">ນູ</span> 💗 ແຄັບໜ້າຈໍນີ້ສົ່ງໃຫ້ອ້າຍແດ່ ອ້າຍຈະໄດ້ຮູ້ຄຳຕອບ</p>
+</section>
+
+<section id="s-later" class="scr center" hidden>
+  <div class="hero" id="lheart"></div>
+  <h1>ບໍ່ເປັນຫຍັງເລີຍເດີ</h1>
+  <p class="lead">ອ້າຍລໍໄດ້ 😊 ຂອບໃຈທີ່ເຮັດແບບທົດສອບຈົນຈົບ. ຄິດອອກເມື່ອໃດ ກົດປຸ່ມລຸ່ມນີ້ ຫຼື ບອກອ້າຍໂດຍກົງກໍໄດ້.</p>
+  <button class="btn" id="again">ກັບໄປຕອບຄຳຖາມ</button>
+</section>
+
+</main>
+
+<style>
+.err{position:fixed;inset:0;z-index:50;background:rgba(25,6,15,.88);display:grid;place-items:center;padding:16px}
+.term{width:min(520px,100%);background:#1c0d15;color:#ffd6e7;border:1px solid rgba(255,143,189,.4);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);padding-bottom:18px}
+.tb{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#2b1420;font-size:13px;color:#d9a3ba}
+.tb i{width:11px;height:11px;border-radius:50%;background:#ff5f8f}.tb i:nth-child(2){background:#ffc2da}.tb i:nth-child(3){background:#c9b6f2}
+.tb span{margin-left:8px}
+.term h2{color:#ff6b9b;font:800 30px Nunito,sans-serif;margin:16px 18px 4px}
+#log{margin:0 18px 16px;font:15px/1.75 ui-monospace,Menlo,Consolas,"Noto Sans Lao Looped",monospace;white-space:pre-wrap;min-height:190px}
+#open{margin:0 18px;--deep:#ff8fbd;--on:#2a1220}
+</style>
+<div id="err" class="err" role="alertdialog" aria-modal="true" aria-labelledby="errh" hidden>
+  <div class="term" tabindex="-1" id="term">
+    <div class="tb"><i></i><i></i><i></i><span>system.log</span></div>
+    <h2 id="errh">ERROR 520</h2>
+    <pre id="log"></pre>
+    <button class="btn" id="open" hidden>ເປີດໄຟລ໌</button>
+  </div>
+</div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<script>
+{
+/* ===== ແກ້ຂໍ້ຄວາມໄດ້ຢູ່ບ່ອນນີ້ ===== */
+const TO = 'ນູ';
+const FROM = 'ອ້າຍຫຼີງ';
+const FROM_TYPE = 'INFJ';
+const LETTER = [
+  TO + '...',
+  'ຂໍໂທດທີ່ລະບົບ error ເດີ 😅 ແຕ່ອັນນີ້ບໍ່ແມ່ນ bug ດອກ.',
+  FROM_TYPE + ' ຄົນນັ້ນ ຄືອ້າຍເອງ.',
+  'ຕັ້ງແຕ່ໄດ້ຮູ້ຈັກ' + TO + ' ອ້າຍກໍຄິດຮອດ' + TO + 'ຫຼາຍກວ່າທີ່ຄວນ.',
+  'ລອງຄິດຫາວິທີເວົ້າມາຫຼາຍເທື່ອ ແຕ່ບໍ່ກ້າເວົ້າຕໍ່ໜ້າ...',
+  'ເລີຍສ້າງ lab ນ້ອຍໆນີ້ຂຶ້ນມາແທນ 🧪',
+  'ການທົດລອງນີ້ ມີຄຳຖາມດຽວທີ່ອ້າຍຢາກຮູ້ຄຳຕອບແທ້ໆ ກໍຄື...'
+];
+
+const F = {
+  Ni:{e:'Introverted Intuition', l:'ຫຍັ່ງຮູ້ພາຍໃນ', d:'ເຫັນຮູບແບບທີ່ເຊື່ອງຢູ່ ແລະ ຮູ້ສຶກໄດ້ວ່າເລື່ອງຕ່າງໆຈະໄປທາງໃດ'},
+  Ne:{e:'Extraverted Intuition', l:'ຫຍັ່ງຮູ້ພາຍນອກ', d:'ເຊື່ອມໂຍງໄອເດຍໄວ ເຫັນຄວາມເປັນໄປໄດ້ຫຼາຍທາງໃນສິ່ງດຽວ'},
+  Si:{e:'Introverted Sensing', l:'ຮັບຮູ້ພາຍໃນ', d:'ຈື່ລາຍລະອຽດເກັ່ງ ເຊື່ອໃນປະສົບການ ແລະ ສິ່ງທີ່ເຄີຍໃຊ້ໄດ້ຜົນ'},
+  Se:{e:'Extraverted Sensing', l:'ຮັບຮູ້ພາຍນອກ', d:'ຕື່ນຕົວກັບປັດຈຸບັນ ຮັບຮູ້ສີ ສຽງ ແລະ ບັນຍາກາດອ້ອມຂ້າງໄດ້ຊັດ'},
+  Ti:{e:'Introverted Thinking', l:'ຄິດພາຍໃນ', d:'ສ້າງລະບົບເຫດຜົນໃນຫົວ ຢາກເຂົ້າໃຈວ່າສິ່ງຕ່າງໆເຮັດວຽກແນວໃດ'},
+  Te:{e:'Extraverted Thinking', l:'ຄິດພາຍນອກ', d:'ຈັດລະບຽບ ວາງແຜນ ແລະ ເລືອກທາງທີ່ໄດ້ຜົນດີທີ່ສຸດ'},
+  Fi:{e:'Introverted Feeling', l:'ຮູ້ສຶກພາຍໃນ', d:'ຮູ້ຈັກຄຸນຄ່າໃນໃຈຕົນເອງ ແລະ ຊື່ສັດຕໍ່ຄວາມຮູ້ສຶກຂອງຕົນ'},
+  Fe:{e:'Extraverted Feeling', l:'ຮູ້ສຶກພາຍນອກ', d:'ອ່ານບັນຍາກາດເກັ່ງ ໃສ່ໃຈຄວາມຮູ້ສຶກ ແລະ ຄວາມກົມກຽວຂອງຄົນອ້ອມຂ້າງ'}
+};
+
+const T = {
+  INTJ:{s:['Ni','Te','Fi','Se'], n:'ນັກວາງແຜນແຫ່ງອະນາຄົດ', d:'ມີວິໄສທັດໄກ ຄິດເປັນລະບົບ ແລະ ມີແຜນເປັນຂັ້ນຕອນເພື່ອໄປໃຫ້ເຖິງເປົ້າໝາຍ. ພາຍນອກອາດເບິ່ງງຽບໆ ແຕ່ຂ້າງໃນມີໂລກທັງໂລກ.'},
+  INFJ:{s:['Ni','Fe','Ti','Se'], n:'ຜູ້ເຂົ້າໃຈຫົວໃຈຄົນ', d:'ເຫັນສິ່ງທີ່ຄົນອື່ນມອງບໍ່ເຫັນ ອ່ານໃຈຄົນເກັ່ງ ແລະ ມີຄວາມຝັນຢາກໃຫ້ຄົນອ້ອມຂ້າງມີຄວາມສຸກ.'},
+  INTP:{s:['Ti','Ne','Si','Fe'], n:'ນັກຄິດຄົ້ນ', d:'ຢາກຮູ້ວ່າທຸກສິ່ງເຮັດວຽກແນວໃດ ມັກຄິດລົງເລິກ ແລະ ຫາຄວາມຈິງດ້ວຍເຫດຜົນຂອງຕົນເອງ.'},
+  INFP:{s:['Fi','Ne','Si','Te'], n:'ຫົວໃຈກະວີ', d:'ອ່ອນໂຍນ ມີຈິນຕະນາການກວ້າງ ແລະ ມີຄຸນຄ່າໃນໃຈທີ່ໜັກແໜ້ນ. ເບິ່ງໂລກດ້ວຍສາຍຕາທີ່ສວຍງາມກວ່າຄົນອື່ນ.'},
+  ENTJ:{s:['Te','Ni','Se','Fi'], n:'ຜູ້ບັນຊາການ', d:'ກ້າຕັດສິນໃຈ ຈັດການເກັ່ງ ແລະ ພາທີມໄປຫາເປົ້າໝາຍໄດ້ຢ່າງໝັ້ນໃຈ.'},
+  ENFJ:{s:['Fe','Ni','Se','Ti'], n:'ຜູ້ນຳທີ່ອົບອຸ່ນ', d:'ມີສະເໜ່ ດຶງດູດຄົນ ແລະ ມັກຊ່ວຍໃຫ້ຄົນອ້ອມຂ້າງເຕີບໂຕເປັນຕົວເອງທີ່ດີທີ່ສຸດ.'},
+  ENTP:{s:['Ne','Ti','Fe','Si'], n:'ນັກໂຕ້ວາທີ', d:'ຫົວໄວ ຂີ້ຫຼິ້ນ ມັກທ້າທາຍໄອເດຍເກົ່າ ແລະ ຄິດນອກກອບຢູ່ສະເໝີ.'},
+  ENFP:{s:['Ne','Fi','Te','Si'], n:'ແສງແດດແຫ່ງໄອເດຍ', d:'ສົດໃສ ມີໄອເດຍບໍ່ຮູ້ຈົບ ແລະ ເຫັນຄວາມເປັນໄປໄດ້ໃນທຸກຄົນທີ່ໄດ້ພົບ.'},
+  ISTJ:{s:['Si','Te','Fi','Ne'], n:'ຜູ້ຮັກສາຄຳໝັ້ນສັນຍາ', d:'ໜ້າເຊື່ອຖື ຮັບຜິດຊອບ ເຮັດຫຍັງເຮັດໃຫ້ສຸດ ແລະ ຈື່ທຸກລາຍລະອຽດ.'},
+  ISFJ:{s:['Si','Fe','Ti','Ne'], n:'ຜູ້ປົກປ້ອງທີ່ອ່ອນໂຍນ', d:'ໃສ່ໃຈລາຍລະອຽດນ້ອຍໆ ຈື່ສິ່ງທີ່ຄົນຮັກມັກ ແລະ ດູແລທຸກຄົນໂດຍບໍ່ຕ້ອງຮ້ອງຂໍ.'},
+  ESTJ:{s:['Te','Si','Ne','Fi'], n:'ຜູ້ຈັດການ', d:'ມີລະບົບ ເປັນລະບຽບ ແລະ ເຮັດໃຫ້ວຽກສຳເລັດຕາມແຜນສະເໝີ.'},
+  ESFJ:{s:['Fe','Si','Ne','Ti'], n:'ເຈົ້າພາບທີ່ອົບອຸ່ນ', d:'ໃສ່ໃຈທຸກຄົນ ເຮັດໃຫ້ກຸ່ມຮູ້ສຶກເປັນຄອບຄົວ ແລະ ຈື່ວັນສຳຄັນຂອງທຸກຄົນ.'},
+  ISTP:{s:['Ti','Se','Ni','Fe'], n:'ຊ່າງຝີມື', d:'ໃຈເຢັນ ແກ້ບັນຫາເກັ່ງ ແລະ ຮຽນຮູ້ໄດ້ໄວທີ່ສຸດເມື່ອໄດ້ລົງມືເຮັດເອງ.'},
+  ISFP:{s:['Fi','Se','Ni','Te'], n:'ສິລະປິນ', d:'ອ່ອນໂຍນ ມີລົດນິຍົມເປັນຂອງຕົນເອງ ແລະ ໃຊ້ຊີວິດຕາມສຽງຫົວໃຈ.'},
+  ESTP:{s:['Se','Ti','Fe','Ni'], n:'ນັກຜະຈົນໄພ', d:'ກ້າ ວ່ອງໄວ ອ່ານສະຖານະການເກັ່ງ ແລະ ມັກໃຊ້ຊີວິດໃນປັດຈຸບັນໃຫ້ເຕັມທີ່.'},
+  ESFP:{s:['Se','Fi','Te','Ni'], n:'ດາວແຫ່ງງານລ້ຽງ', d:'ມ່ວນຊື່ນ ມີຊີວິດຊີວາ ຢູ່ໃກ້ໃຜກໍເຮັດໃຫ້ບັນຍາກາດສົດໃສ.'}
+};
+
+const Q = [
+  {k:'P', t:'ເວລາຮຽນເລື່ອງໃໝ່ ນູມັກແບບໃດທີ່ສຸດ?', o:[
+    ['Ni','ຢາກເຫັນພາບລວມ ແລະ "ແກ່ນ" ຂອງເລື່ອງນັ້ນກ່ອນ'],
+    ['Ne','ຊອບຕໍ່ຍອດ ເຊື່ອມມັນກັບເລື່ອງອື່ນໆຫຼາຍທາງ'],
+    ['Si','ມັກມີຂັ້ນຕອນຊັດເຈນ ແລະ ຕົວຢ່າງທີ່ເຄີຍໃຊ້ໄດ້ຜົນ'],
+    ['Se','ຢາກລອງລົງມືເຮັດເລີຍ ແລ້ວຮຽນຮູ້ຈາກຂອງຈິງ']]},
+  {k:'J', t:'ໝູ່ມາປຶກສາບັນຫາຄວາມຮັກ ນູຈະ...', o:[
+    ['Fe','ຮັບຟັງຄວາມຮູ້ສຶກຂອງໝູ່ ແລະ ປອບໃຈກ່ອນ'],
+    ['Fi','ຖາມວ່າ "ແທ້ໆແລ້ວ ໃຈເຈົ້າຕ້ອງການຫຍັງ?"'],
+    ['Ti','ວິເຄາະວ່າບັນຫາແທ້ໆມັນເກີດຈາກຫຍັງ'],
+    ['Te','ບອກວິທີແກ້ເປັນຂໍ້ໆ ໃຫ້ລົງມືໄດ້ເລີຍ']]},
+  {k:'P', t:'ວັນພັກທີ່ບໍ່ມີແຜນຫຍັງ ນູມັກຈະ...', o:[
+    ['Se','ອອກໄປທ່ຽວ ກິນຂອງແຊບ ຫາປະສົບການໃໝ່'],
+    ['Si','ຢູ່ສະບາຍໆ ເຮັດສິ່ງທີ່ມັກເປັນປະຈຳ'],
+    ['Ne','ເລີ່ມໂປຣເຈັກໃໝ່ 3 ອັນພ້ອມກັນ (ແລ້ວເຮັດບໍ່ຈົບ)'],
+    ['Ni','ນັ່ງຄິດ ນັ່ງຝັນ ກ່ຽວກັບອະນາຄົດຂອງຕົວເອງ']]},
+  {k:'J', t:'ເຮັດວຽກກຸ່ມ ນູມັກເປັນຄົນແບບໃດ?', o:[
+    ['Te','ແບ່ງໜ້າທີ່ ຕັ້ງ deadline ໃຫ້ວຽກເດີນໜ້າ'],
+    ['Fe','ເບິ່ງແຍງບັນຍາກາດ ໃຫ້ທຸກຄົນຮູ້ສຶກດີ'],
+    ['Ti','ກວດໃຫ້ເນື້ອຫາຖືກຕ້ອງ ແລະ ມີເຫດຜົນ'],
+    ['Fi','ເຮັດສ່ວນຂອງຕົວເອງໃຫ້ດີ ຕາມມາດຕະຖານຂອງຕົນ']]},
+  {k:'P', t:'ເວລາເບິ່ງໜັງ ນູມັກສັງເກດຫຍັງ?', o:[
+    ['Ni','ເດົາຕອນຈົບໄດ້ຕັ້ງແຕ່ເຄິ່ງເລື່ອງ'],
+    ['Se','ພາບສວຍ ເພງດີ ສາກ action ມັນໆ'],
+    ['Ne','ຄິດວ່າຖ້າເລື່ອງໄປອີກທາງ ຈະເປັນແນວໃດ'],
+    ['Si','ສາກທີ່ເຮັດໃຫ້ຄິດຮອດຄວາມຊົງຈຳຂອງຕົວເອງ']]},
+  {k:'J', t:'ເວລາຕ້ອງຕັດສິນໃຈເລື່ອງສຳຄັນ ນູຈະ...', o:[
+    ['Fi','ຖາມໃຈຕົວເອງວ່າສິ່ງໃດຖືກຕ້ອງສຳລັບຂ້ອຍ'],
+    ['Te','ທຽບຂໍ້ດີ-ຂໍ້ເສຍ ແລ້ວເລືອກທາງທີ່ໄດ້ຜົນທີ່ສຸດ'],
+    ['Fe','ຄິດວ່າຄົນອ້ອມຂ້າງຈະຮູ້ສຶກແນວໃດ'],
+    ['Ti','ຄິດໃຫ້ຈົບວ່າເຫດຜົນມັນສອດຄ່ອງກັນບໍ່']]},
+  {k:'P', t:'ກ່ອນໄປທ່ຽວ ນູເປັນຄົນແບບໃດ?', o:[
+    ['Si','ກຽມຂອງຕາມລາຍການ ຈັດກະເປົ໋າແບບທີ່ເຄີຍໃຊ້'],
+    ['Ne','ມີໄອເດຍສະຖານທີ່ເຕັມໄປໝົດ ປ່ຽນໃຈໄປມາ'],
+    ['Se','ໄປກ່ອນ ຄ່ອຍຫາເອົາໜ້າງານ'],
+    ['Ni','ມີພາບໃນຫົວແລ້ວວ່າ trip ນີ້ຢາກໃຫ້ອອກມາແນວໃດ']]},
+  {k:'J', t:'ສິ່ງທີ່ເຮັດໃຫ້ນູຫງຸດຫງິດທີ່ສຸດແມ່ນ...', o:[
+    ['Ti','ຄົນເວົ້າບໍ່ມີເຫດຜົນ ຫຼື ຂໍ້ມູນຂັດກັນເອງ'],
+    ['Fe','ບັນຍາກາດເຄັ່ງຕຶງ ຄົນບໍ່ເຂົ້າໃຈກັນ'],
+    ['Te','ວຽກຊັກຊ້າ ບໍ່ມີລະບົບ'],
+    ['Fi','ຖືກບັງຄັບໃຫ້ເຮັດສິ່ງທີ່ຂັດກັບໃຈ']]},
+  {k:'P', t:'ຄຳເວົ້າໃດຄ້າຍນູທີ່ສຸດ?', o:[
+    ['Ne','"ເອ໊ະ! ຄິດອອກອີກອັນແລ້ວ"'],
+    ['Ni','"ຮູ້ສຶກວ່າມັນຈະອອກມາແບບນີ້..."'],
+    ['Si','"ເມື່ອກ່ອນເຄີຍເຮັດແບບນີ້ ໃຊ້ວິທີເກົ່າດີກວ່າ"'],
+    ['Se','"ຄິດຫຼາຍເຮັດຫຍັງ ລຸຍເລີຍ!"']]},
+  {k:'J', t:'ເວລາຖຽງກັບໃຜຜູ້ໜຶ່ງ ນູມັກ...', o:[
+    ['Fe','ຍອມກ່ອນ ເພື່ອໃຫ້ຄວາມສຳພັນດີຄືເກົ່າ'],
+    ['Ti','ຢາກໃຫ້ຊັດເຈນວ່າໃຜຖືກ ໃຜຜິດ ຕາມເຫດຜົນ'],
+    ['Fi','ງຽບ ແຕ່ຈະບໍ່ຍອມໃນສິ່ງທີ່ຕົນເຊື່ອ'],
+    ['Te','ເອົາຂໍ້ເທັດຈິງມາວາງ ແລ້ວຫາທາງອອກໄວໆ']]},
+  {k:'P', t:'ເວລາເຈິບັນຫາທີ່ບໍ່ເຄີຍເຫັນມາກ່ອນ ນູຈະ...', o:[
+    ['Se','ແກ້ໄປຕາມສະຖານະການທີ່ຢູ່ຕໍ່ໜ້າໄດ້ໄວ'],
+    ['Ni','ມອງຫາຮູບແບບເບື້ອງຫຼັງ ແລ້ວ "ຮູ້" ທາງອອກເອງ'],
+    ['Ne','ລະດົມໄອເດຍຫຼາຍໆທາງ ລອງເບິ່ງວ່າທາງໃດໄປໄດ້'],
+    ['Si','ທຽບກັບປະສົບການເກົ່າ ຫາສິ່ງທີ່ຄ້າຍກັນ']]},
+  {k:'J', t:'ຄຳຊົມໃດທີ່ນູມັກໄດ້ຍິນທີ່ສຸດ?', o:[
+    ['Te','"ເກັ່ງຫຼາຍ ເຮັດວຽກໄດ້ຜົນດີ"'],
+    ['Ti','"ຄິດໄດ້ເລິກ ສະຫຼາດແທ້"'],
+    ['Fi','"ເຈົ້າເປັນຕົວຂອງຕົວເອງດີ"'],
+    ['Fe','"ຢູ່ນຳແລ້ວສະບາຍໃຈ"']]}
+];
+
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const ROLES = ['ອັນດັບ 1 · Dominant','ອັນດັບ 2 · Auxiliary','ອັນດັບ 3 · Tertiary','ອັນດັບ 4 · Inferior'];
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = {scr:'intro', i:0, ans:[]};
+let busy = false, run = 0;
+
+document.querySelectorAll('.to').forEach(e => e.textContent = TO);
+Q.forEach(q => q.t = q.t.replace(/ນູ/g, TO));
+$('fname').textContent = 'ຈົດໝາຍ_ເຖິງ_' + TO + '.txt';
+$('yfrom').textContent = FROM + ' · ' + FROM_TYPE;
+$('yheart').innerHTML = HEART;
+$('lheart').innerHTML = '<svg viewBox="0 0 24 24" style="width:96px;height:96px;color:var(--pink)" aria-hidden="true">' + HEART.slice(HEART.indexOf('<path')) ;
+$('cbtn').textContent = 'ວິເຄາະກັບ ' + FROM_TYPE;
+
+function show(id){
+  document.querySelectorAll('.scr').forEach(s => s.hidden = s.id !== 's-' + id);
+  S.scr = id;
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  const q = Q[S.i];
+  $('qcount').textContent = (S.i + 1) + ' / ' + Q.length;
+  $('pbar').style.width = (S.i / Q.length * 100) + '%';
+  $('qkind').textContent = q.k === 'P' ? 'ໝວດການຮັບຮູ້ · Perceiving' : 'ໝວດການຕັດສິນ · Judging';
+  $('qtext').textContent = q.t;
+  $('opts').innerHTML = q.o.map(([f, t]) => `<button class="opt${S.ans[S.i] === f ? ' on' : ''}" data-f="${f}">${esc(t)}</button>`).join('');
+  $('back').style.visibility = S.i ? 'visible' : 'hidden';
+  const b = $('qbox'); b.classList.remove('anim'); void b.offsetWidth; b.classList.add('anim');
+}
+
+function compute(){
+  const sc = {Ni:0,Ne:0,Si:0,Se:0,Ti:0,Te:0,Fi:0,Fe:0};
+  S.ans.slice(0, Q.length).forEach(f => { if (f in sc) sc[f]++; });
+  let best = 'INFP', top = -1;
+  for (const [k, v] of Object.entries(T)) {
+    const x = 4*sc[v.s[0]] + 3*sc[v.s[1]] + 2*sc[v.s[2]] + sc[v.s[3]];
+    if (x > top) { top = x; best = k; }
+  }
+  return {type: best, sc};
+}
+
+async function analyze(){
+  show('load');
+  const my = ++run;
+  $('loader').innerHTML = document.querySelector('#s-intro .flask').outerHTML.replace(/\bfk\b/g, 'fk2').replace(/\blq\b/g, 'lq2');
+  const L = ['ກຳລັງວັດຄ່າ Ni · Ne · Si · Se', 'ກຳລັງວັດຄ່າ Ti · Te · Fi · Fe', 'ກຳລັງຈັດລຽງ function stack', 'ກຳລັງສະຫຼຸບ type ຂອງ' + TO];
+  $('lbar').style.transition = 'none'; $('lbar').style.width = '0';
+  void $('lbar').offsetWidth;
+  $('lbar').style.transition = 'width 3.2s ease-in-out'; $('lbar').style.width = '100%';
+  for (const t of L) { if (my !== run) return; $('loadtxt').textContent = t; await sleep(820); }
+  if (my !== run) return;
+  renderResult(); show('result');
+}
+
+function renderResult(){
+  const {type, sc} = compute();
+  const t = T[type];
+  S.type = type;
+  $('rcode').textContent = type;
+  $('rnick').textContent = t.n;
+  $('rdesc').textContent = t.d;
+  $('cme').textContent = type;
+  $('ytype').textContent = type;
+  $('rstack').innerHTML = t.s.map((f, k) => `<li><b>${f}</b><div><small>${ROLES[k]}</small><strong>${F[f].l} · ${F[f].e}</strong><span>${esc(F[f].d)}</span></div></li>`).join('');
+  const order = Object.keys(sc).sort((a, b) => sc[b] - sc[a]);
+  $('rbars').innerHTML = order.map((f, k) => {
+    const p = Math.round(18 + sc[f] / 6 * 78);
+    return `<div class="bar${k < 2 ? ' hi' : ''}"><span>${f}</span><div class="tr"><i data-w="${p}"></i></div><em>${p}%</em></div>`;
+  }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#rbars i').forEach(i => i.style.width = i.dataset.w + '%')));
+  $('cbtn').hidden = false; $('cbtn').disabled = false;
+  $('cbox').hidden = true; $('cbox').classList.remove('hot');
+}
+
+function count(a, b, ms, fn){
+  return new Promise(r => {
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.min(1, (t - t0) / ms);
+      fn(Math.round(a + (b - a) * (1 - Math.pow(1 - p, 3))));
+      p < 1 ? requestAnimationFrame(step) : r();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+async function twist(){
+  const my = ++run;
+  S.scr = 'twist';
+  $('cbtn').hidden = true;
+  const box = $('cbox'), num = $('cnum'), fill = $('cfill'), msg = $('cmsg');
+  box.hidden = false;
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+  await sleep(400);
+  await count(0, 100, 2800, v => {
+    num.textContent = v + '%'; fill.style.width = v + '%';
+    msg.textContent = v < 35 ? 'ກຳລັງທຽບ function stack...' : v < 70 ? 'ພົບ function ທີ່ເສີມກັນ...' : 'ເຂົ້າກັນໄດ້ດີຫຼາຍ!';
+  });
+  if (my !== run) return;
+  msg.textContent = 'ເຂົ້າກັນໄດ້ 100%... ເອ໊ະ?';
+  await sleep(1100);
+  box.classList.add('hot');
+  msg.textContent = 'ຄ່າເກີນມາດຕະຖານ!';
+  await count(100, 150, 900, v => num.textContent = v + '%');
+  await count(150, 300, 700, v => num.textContent = v + '%');
+  msg.textContent = 'ລະບົບຄວບຄຸມບໍ່ໄດ້!!';
+  await count(300, 999, 900, v => num.textContent = v + '%');
+  if (my !== run) return;
+  document.body.classList.add('gl');
+  const G = ['999%', '9̸9̸9̸%', '∞%', 'ERR%', '♡%', '#&!%'];
+  for (let k = 0; k < 18; k++) { num.textContent = G[k % G.length]; await sleep(90); }
+  if (my !== run) return;
+  document.body.classList.remove('gl');
+  await errorLog(my);
+}
+
+async function errorLog(my){
+  const LOG = [
+    '> COMPATIBILITY_OVERFLOW',
+    '> ຄ່າຄວາມເຂົ້າກັນໄດ້ເກີນ 100%',
+    '> ກຳລັງກວດຫາສາເຫດ...',
+    '> scanning ' + FROM_TYPE + '.heart ...',
+    '> ພົບໄຟລ໌ທີ່ຖືກເຊື່ອງໄວ້ 1 ໄຟລ໌:',
+    '  ຈົດໝາຍ_ເຖິງ_' + TO + '.txt'
+  ];
+  $('log').textContent = ''; $('open').hidden = true; $('err').hidden = false;
+  $('term').focus();
+  for (const l of LOG) { await sleep(700); if (my !== run) return; $('log').textContent += l + '\n'; }
+  await sleep(500);
+  $('open').hidden = false; $('open').focus();
+}
+
+async function letter(instant){
+  $('err').hidden = true;
+  show('letter');
+  const my = ++run;
+  $('ltext').innerHTML = LETTER.map(l => `<p>${esc(l)}</p>`).join('');
+  $('ask').hidden = true;
+  const ps = [...document.querySelectorAll('#ltext p')];
+  if (instant) { ps.forEach(p => p.classList.add('in')); $('ask').hidden = false; return; }
+  await sleep(300);
+  for (const p of ps) { if (my !== run) return; p.classList.add('in'); await sleep(1300); }
+  if (my !== run) return;
+  await sleep(400);
+  $('ask').hidden = false;
+  $('ask').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function hearts(n){
+  const L = $('hearts'), C = ['#f49ac1', '#d94f8a', '#ffc2da', '#c9b6f2'];
+  for (let k = 0; k < n; k++) {
+    const s = document.createElement('span'), z = 14 + Math.random() * 24;
+    s.style.cssText = `left:${(Math.random()*100).toFixed(1)}%;width:${z}px;height:${z}px;color:${C[k % 4]};--dx:${(Math.random()*140-70).toFixed(0)}px;--r:${(Math.random()*360-180).toFixed(0)}deg;animation-duration:${(3+Math.random()*2.5).toFixed(2)}s;animation-delay:${(Math.random()*1.4).toFixed(2)}s`;
+    s.innerHTML = HEART;
+    L.appendChild(s);
+    setTimeout(() => s.remove(), 7000);
+  }
+}
+
+function yes(){
+  show('yes');
+  const d = new Date();
+  $('ydate').textContent = d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+  hearts(60); setTimeout(() => hearts(40), 2200);
+}
+
+function restart(){ run++; S.i = 0; S.ans = []; $('err').hidden = true; document.body.classList.remove('gl'); show('intro'); }
+
+$('start').addEventListener('click', () => { S.i = 0; S.ans = []; show('quiz'); renderQ(); });
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (!b || busy) return;
+  busy = true;
+  document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o === b));
+  S.ans[S.i] = b.dataset.f;
+  setTimeout(() => {
+    busy = false;
+    if (S.i < Q.length - 1) { S.i++; renderQ(); } else analyze();
+  }, 280);
+});
+$('back').addEventListener('click', () => { if (S.i > 0) { S.i--; renderQ(); } });
+$('cbtn').addEventListener('click', () => { $('cbtn').disabled = true; twist(); });
+$('open').addEventListener('click', () => letter(false));
+$('yes').addEventListener('click', yes);
+$('later').addEventListener('click', () => show('later'));
+$('again').addEventListener('click', () => letter(true));
+$('redo').addEventListener('click', restart);
+
+window.claude?.hot?.snapshot?.(() => ({scr: S.scr === 'load' || S.scr === 'twist' ? 'result' : S.scr, i: S.i, ans: S.ans}));
+function start(d){
+  d = d || {};
+  if (Array.isArray(d.ans)) { S.ans = d.ans.filter(f => f in F).slice(0, Q.length); S.i = Math.min(Math.max(d.i | 0, 0), Q.length - 1); }
+  const done = S.ans.length >= Q.length;
+  if (d.scr === 'quiz') { show('quiz'); renderQ(); }
+  else if (done && d.scr === 'result') { renderResult(); show('result'); }
+  else if (done && d.scr === 'letter') { renderResult(); letter(true); }
+  else if (done && d.scr === 'yes') { renderResult(); yes(); }
+  else if (done && d.scr === 'later') { renderResult(); show('later'); }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
